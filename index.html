@@ -1,150 +1,224 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Tanzz Store</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanzz Store - Toko Olahraga</title>
 
     <style>
         body {
-            font-family: Arial;
-            background-color: white;
             margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: white;
         }
 
+        /* HEADER */
         header {
             background-color: blue;
             color: white;
             text-align: center;
-            padding: 20px;
+            padding: 25px;
         }
 
+        header h2 {
+            margin: 5px;
+        }
+
+        /* MENU */
         nav {
             background-color: lightblue;
-            padding: 12px;
             text-align: center;
+            padding: 12px;
         }
 
         nav a {
             text-decoration: none;
             color: black;
             margin: 15px;
+            font-size: 14px;
         }
 
+        nav a:hover {
+            color: blue;
+        }
+
+        /* BERANDA */
         .beranda {
             text-align: center;
             padding: 20px;
         }
 
+        /* PRODUK */
         .produk {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 20px;
-        }
-
-        .barang {
-            border: 1px solid gray;
-            width: 200px;
             text-align: center;
-            padding: 10px;
+            padding: 15px;
         }
 
-        .barang img {
-            width: 180px;
-            height: 150px;
+        .daftar-produk {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            border: 1px solid silver;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 130px;
             object-fit: contain;
         }
 
-        .barang button {
+        .card h3 {
+            font-size: 18px;
+        }
+
+        .card p {
+            font-size: 14px;
+        }
+
+        /* TOMBOL BELI */
+        .beli {
+            display: inline-block;
             background-color: blue;
             color: white;
             padding: 8px 20px;
-            border: none;
+            text-decoration: none;
+            font-size: 14px;
         }
 
+        .beli:hover {
+            background-color: darkblue;
+        }
+
+        /* KONTAK */
         footer {
             background-color: blue;
             color: white;
             text-align: center;
-            padding: 15px;
-            margin-top: 20px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+        @media screen and (max-width: 600px) {
+            .daftar-produk {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .card img {
+                height: 100px;
+            }
+
+            nav a {
+                margin: 8px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<header>
-    <h1>Tanzz Store</h1>
-    <p>Menyediakan Peralatan Olahraga</p>
-</header>
+    <!-- HEADER -->
+    <header id="beranda">
+        <h2>Tanzz Store</h2>
+        <p>Menyediakan Peralatan Olahraga</p>
+    </header>
 
-<nav>
-    <a href="#beranda">Beranda</a>
-    <a href="#produk">Produk</a>
-    <a href="#kontak">Kontak</a>
-</nav>
+    <!-- MENU -->
+    <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#produk">Produk</a>
+        <a href="#kontak">Kontak</a>
+    </nav>
 
-<div class="beranda" id="beranda">
-    <h2>Selamat Datang di Toko Olahraga</h2>
-    <p>Kami menyediakan berbagai perlengkapan olahraga
-    dengan harga terjangkau.</p>
-</div>
-
-<h2 align="center" id="produk">DAFTAR PRODUK</h2>
-
-<div class="produk">
-
-    <div class="barang">
-        <img src="bola.jpeg" alt="Bola">
-        <h3>Bola Sepak</h3>
-        <p>Rp150.000</p>
-        <button>Beli</button>
+    <!-- BERANDA -->
+    <div class="beranda">
+        <h3>Selamat Datang di Toko Olahraga</h3>
+        <p>Kami menyediakan berbagai perlengkapan olahraga dengan harga terjangkau.</p>
     </div>
 
-    <div class="barang">
-        <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400" alt="Bola Basket">
-        <h3>Bola Basket</h3>
-        <p>Rp180.000</p>
-        <button>Beli</button>
+    <!-- PRODUK -->
+    <div class="produk" id="produk">
+        <h3>DAFTAR PRODUK</h3>
+
+        <div class="daftar-produk">
+
+            <!-- PRODUK 1 -->
+            <div class="card">
+                <img src="bola.jpeg" alt="Bola Sepak">
+                <h3>Bola Sepak</h3>
+                <p>Rp150.000</p>
+                <a class="beli" href="https://wa.me/6285175213066?text=Halo%20Tanzz%20Store,%20saya%20ingin%20membeli%20Bola%20Sepak." target="_blank">Beli</a>
+            </div>
+
+            <!-- PRODUK 2 -->
+            <div class="card">
+                <img src="bola-basket.jpeg" alt="Bola Basket">
+                <h3>Bola Basket</h3>
+                <p>Rp180.000</p>
+                <a class="beli" href="https://wa.me/6285175213066?text=Halo%20Tanzz%20Store,%20saya%20ingin%20membeli%20Bola%20Basket." target="_blank">Beli</a>
+            </div>
+
+            <!-- PRODUK 3 -->
+            <div class="card">
+                <img src="raket.jpeg" alt="Raket Badminton">
+                <h3>Raket Badminton</h3>
+                <p>Rp120.000</p>
+                <a class="beli" href="https://wa.me/6285175213066?text=Halo%20Tanzz%20Store,%20saya%20ingin%20membeli%20Raket%20Badminton." target="_blank">Beli</a>
+            </div>
+
+            <!-- PRODUK 4 -->
+            <div class="card">
+                <img src="sepatu-olahraga.jpeg" alt="Sepatu Olahraga">
+                <h3>Sepatu Olahraga</h3>
+                <p>Rp250.000</p>
+                <a class="beli" href="https://wa.me/6285175213066?text=Halo%20Tanzz%20Store,%20saya%20ingin%20membeli%20Sepatu%20Olahraga." target="_blank">Beli</a>
+            </div>
+
+            <!-- PRODUK 5 -->
+            <div class="card">
+                <img src="dumbbel.jpeg" alt="Dumbbell">
+                <h3>Dumbbell</h3>
+                <p>Rp100.000</p>
+                <a class="beli" href="https://wa.me/6285175213066?text=Halo%20Tanzz%20Store,%20saya%20ingin%20membeli%20Dumbbell." target="_blank">Beli</a>
+            </div>
+
+            <!-- PRODUK 6 -->
+            <div class="card">
+                <img src="tumbler.jpeg" alt="Botol Minum">
+                <h3>Botol Minum</h3>
+                <p>Rp35.000</p>
+                <a class="beli" href="https://wa.me/6285175213066?text=Halo%20Tanzz%20Store,%20saya%20ingin%20membeli%20Botol%20Minum." target="_blank">Beli</a>
+            </div>
+
+        </div>
     </div>
 
-    <div class="barang">
-        <img src="raket.jpeg" alt="Raket">
-        <h3>Raket Badminton</h3>
-        <p>Rp120.000</p>
-        <button>Beli</button>
-    </div>
-
-    <div class="barang">
-        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Sepatu Olahraga">
-        <h3>Sepatu Olahraga</h3>
-        <p>Rp250.000</p>
-        <button>Beli</button>
-    </div>
-
-    <div class="barang">
-        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400" alt="Dumbbell">
-        <h3>Dumbbell</h3>
-        <p>Rp100.000</p>
-        <button>Beli</button>
-    </div>
-
-    <div class="barang">
-        <img src="tumbler.jpeg" alt="Tumbler">
-        <h3>Botol Minum</h3>
-        <p>Rp35.000</p>
-        <button>Beli</button>
-    </div>
-
-</div>
-
-<footer id="kontak">
-    <h3>Tanzz Store</h3>
-    <p>Alamat: Balong Cangkring</p>
-    <p>Kontak: 085175213066</p>
-    <p>Copyright 2026 Tanzz Store</p>
-</footer>
+    <!-- KONTAK -->
+    <footer id="kontak">
+        <h3>Tanzz Store</h3>
+        <p>Alamat: Balong Cangkring</p>
+        <p>Kontak: 085175213066</p>
+        <p>
+            WhatsApp:
+            <a href="https://wa.me/6285175213066" target="_blank">
+                Hubungi Kami
+            </a>
+        </p>
+        <p>Copyright 2026 Tanzz Store</p>
+    </footer>
 
 </body>
 </html>
